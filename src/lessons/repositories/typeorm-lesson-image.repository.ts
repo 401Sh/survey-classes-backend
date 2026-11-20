@@ -81,7 +81,7 @@ export class TypeOrmLessonImageRepository implements LessonImageRepository {
                 },
             )
 
-            const updatedImages = images.map((img, index) => ({ ...img, position: index }))
+            const updatedImages = images.map((img, index) => ({ id: img.id, position: index }))
             await manager.save(LessonImageEntity, updatedImages)
         })
     }
