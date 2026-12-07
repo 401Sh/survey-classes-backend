@@ -6,7 +6,7 @@ dotenv.config()
 const dbPortNumber = process.env.DB_PORT ? +process.env.DB_PORT : 3306
 
 export const dataSourceOptions: DataSourceOptions = {
-    type: "mysql",
+    type: "mariadb",
     host: process.env.DB_HOST,
     port: dbPortNumber,
     username: process.env.DB_USERNAME,
