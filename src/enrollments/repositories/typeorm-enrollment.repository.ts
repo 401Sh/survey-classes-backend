@@ -146,9 +146,11 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
 
         const queryBuilder = this.enrollmentRepository.createQueryBuilder("enrollments")
 
-        queryBuilder.leftJoinAndSelect("enrollments.child", "children")
-        queryBuilder.leftJoinAndSelect("enrollments.user", "users")
-        queryBuilder.leftJoinAndSelect("enrollments.lesson", "lessons")
+        queryBuilder.leftJoin("enrollments.user", "users")
+        queryBuilder.leftJoin("enrollments.child", "children")
+            .addSelect(["children.id", "children.firstName", "children.secondName"])
+        queryBuilder.leftJoin("enrollments.lesson", "lessons")
+            .addSelect(["lessons.id", "lessons.name"])
         queryBuilder.leftJoinAndSelect("enrollments.subscriptions", "subscriptions")
 
         queryBuilder.where("users.id = :userId", { userId })
