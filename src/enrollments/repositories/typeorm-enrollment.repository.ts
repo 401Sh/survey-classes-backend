@@ -146,12 +146,14 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
 
         const queryBuilder = this.enrollmentRepository.createQueryBuilder("enrollments")
 
+        queryBuilder.leftJoinAndSelect("enrollments.subscriptions", "subscriptions")
         queryBuilder.leftJoin("enrollments.user", "users")
         queryBuilder.leftJoin("enrollments.child", "children")
-            .addSelect(["children.id", "children.firstName", "children.secondName"])
         queryBuilder.leftJoin("enrollments.lesson", "lessons")
-            .addSelect(["lessons.id", "lessons.name"])
-        queryBuilder.leftJoinAndSelect("enrollments.subscriptions", "subscriptions")
+        queryBuilder.addSelect([
+            "children.id", "children.firstName", "children.secondName",
+            "lessons.id", "lessons.name",
+        ])
 
         queryBuilder.where("users.id = :userId", { userId })
 
@@ -197,9 +199,14 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
 
         const queryBuilder = this.enrollmentRepository.createQueryBuilder("enrollments")
 
-        queryBuilder.leftJoinAndSelect("enrollments.lesson", "lessons")
-        queryBuilder.leftJoinAndSelect("enrollments.user", "users")
-        queryBuilder.leftJoinAndSelect("enrollments.child", "children")
+        queryBuilder.leftJoin("enrollments.lesson", "lessons")
+        queryBuilder.leftJoin("enrollments.user", "users")
+        queryBuilder.leftJoin("enrollments.child", "children")
+        queryBuilder.addSelect([
+            "lessons.id", "lessons.name",
+            "users.id", "users.firstName", "users.secondName", "users.email",
+            "children.id", "children.firstName", "children.secondName",
+        ])
 
         if (status) {
             queryBuilder.where("enrollments.status = :status", { status })

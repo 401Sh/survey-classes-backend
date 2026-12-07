@@ -68,11 +68,17 @@ export class TypeOrmAttendanceRepository implements AttendanceRepository {
 
         const queryBuilder = this.attendanceRepository.createQueryBuilder("attendances")
 
-        queryBuilder.leftJoinAndSelect("attendances.subscription", "subscriptions")
-        queryBuilder.leftJoinAndSelect("subscriptions.enrollment", "enrollments")
-        queryBuilder.leftJoinAndSelect("enrollments.child", "children")
-        queryBuilder.leftJoinAndSelect("enrollments.user", "users")
-        
+        queryBuilder.leftJoin("attendances.subscription", "subscriptions")
+        queryBuilder.leftJoin("subscriptions.enrollment", "enrollments")
+        queryBuilder.leftJoin("enrollments.child", "children")
+        queryBuilder.leftJoin("enrollments.user", "users")
+        queryBuilder.addSelect([
+            "subscriptions.id", "subscriptions.sessionsLeft",
+            "enrollments.id",
+            "children.id", "children.firstName", "children.secondName",
+            "users.id", "users.firstName", "users.secondName",
+        ])
+
         if (isPresent !== undefined) {
             queryBuilder.andWhere("attendances.isPresent = :isPresent", { isPresent })
         }
