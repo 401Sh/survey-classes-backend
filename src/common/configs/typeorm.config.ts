@@ -16,4 +16,5 @@ export const dataSourceOptions: DataSourceOptions = {
     // migrations: ["dist/src/database/migrations/*.ts"],
     synchronize: false,
     logging: false,
+    extra: { decimalNumbers: true },
 }
