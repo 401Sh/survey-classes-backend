@@ -47,9 +47,11 @@ export class TypeOrmUserRepository implements UserRepository {
 
 
     async findByEmail(email: string): Promise<UserEntity | null> {
-        const user = await this.userRepository.findOne({
-            where: { email: email },
-        })
+        const user = await this.userRepository
+            .createQueryBuilder("user")
+            .addSelect("user.password")
+            .where("user.email = :email", { email })
+            .getOne()
 
         return user
     }
