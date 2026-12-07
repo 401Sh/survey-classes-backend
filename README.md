@@ -63,6 +63,29 @@ docker-compose up -d
 npm run db:migrate
 ```
 
+---
+---
+
+6. (Опционально) Заполнить БД тестовыми данными для разработки и тестирования фронтенда
+```bash
+npm run db:seed          # заполняет только пустую БД
+npm run db:seed:fresh    # очищает ВСЕ таблицы и заполняет заново
+npm run db:seed -- --bulk  # дополнительно создаёт 24 занятия для проверки пагинации
+```
+Пароль всех тестовых аккаунтов: `Password123!`
+
+| Email | Роль |
+|---|---|
+| admin@example.com | admin |
+| moderator@example.com | moderator |
+| anna@example.com, petr@example.com, olga@example.com | user (с детьми, записями, абонементами) |
+| unverified@example.com | user, почта не подтверждена (код подтверждения `123456`) |
+
+Seed не запускается при `NODE_ENV=production`. Для картинок занятий создаются файлы-заглушки в `MEDIA_ROOT_PATH`.
+
+---
+---
+
 ### Режим разработки
 
 6. Запустить приложение
