@@ -1,6 +1,6 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import { Transform, Type } from "class-transformer"
-import { ArrayUnique, IsArray, IsBoolean, IsInt, IsOptional, IsString } from "class-validator"
+import { ArrayUnique, IsArray, IsBoolean, IsEnum, IsInt, IsOptional, IsString } from "class-validator"
 import { DayOfWeek } from "../enums/day-of-week.enum"
 
 export class CreateWeeklySlotBodyDto {
@@ -45,7 +45,7 @@ export class CreateWeeklySlotBodyDto {
     isActive: boolean = true
 
     @ApiProperty({
-        description: "Список номеров дней недели, в которые проходят занятия. 0 - понедельник, 6 - воскресенье",
+        description: "Список номеров дней недели, в которые проходят занятия. 1 - понедельник, 7 - воскресенье",
         example: [DayOfWeek.FRIDAY, DayOfWeek.SATURDAY],
         type: [Number],
     })
@@ -56,7 +56,7 @@ export class CreateWeeklySlotBodyDto {
     })
     @IsArray()
     @ArrayUnique()
-    @IsInt({ each: true })
+    @IsEnum(DayOfWeek, { each: true })
     @Type(() => Number)
-    daysOfWeek: number[] = []
+    daysOfWeek: DayOfWeek[] = []
 }

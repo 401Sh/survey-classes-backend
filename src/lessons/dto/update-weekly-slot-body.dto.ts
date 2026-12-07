@@ -48,7 +48,7 @@ export class UpdateWeeklySlotBodyDto {
     isActive?: boolean
 
     @ApiPropertyOptional({
-        description: "Номер дня недели, в которые проходят занятие",
+        description: "Номер дня недели, в который проходят занятие. 1 - понедельник, 7 - воскресенье",
         example: DayOfWeek.SATURDAY,
         enum: DayOfWeek,
     })
