@@ -3,6 +3,7 @@ import { AppModule } from "./app.module"
 import * as dotenv from "dotenv"
 import { Logger, LogLevel, ValidationPipe } from "@nestjs/common"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
+import cookieParser from "cookie-parser"
 
 dotenv.config()
 
@@ -22,6 +23,7 @@ async function bootstrap() {
         }),
     )
 
+    app.use(cookieParser())
     app.enableCors({
         origin: "http://localhost:5173",
         methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
