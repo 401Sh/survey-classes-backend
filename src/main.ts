@@ -22,6 +22,13 @@ async function bootstrap() {
         }),
     )
 
+    app.enableCors({
+        origin: "http://localhost:5173",
+        methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+        allowedHeaders: "Content-Type, Accept, Authorization, x-api-key, x-fingerprint",
+        credentials: true,
+    })
+
     app.setGlobalPrefix("api/v1")
     app.useLogger(logLevels)
 
