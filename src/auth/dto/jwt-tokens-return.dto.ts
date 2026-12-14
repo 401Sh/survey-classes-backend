@@ -1,4 +1,4 @@
-import { ApiProperty } from "@nestjs/swagger"
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import { IsString } from "class-validator"
 
 export class JWTTokensReturnDto {
@@ -9,10 +9,10 @@ export class JWTTokensReturnDto {
     @IsString()
     accessToken: string
 
-    @ApiProperty({
-        description: "Refresh токен для обновления токена доступа",
+    @ApiPropertyOptional({
+        description: "Refresh токен для обновления токена доступа (только для мобильного приложения)",
         type: String,
     })
     @IsString()
-    refreshToken: string
+    refreshToken?: string
 }

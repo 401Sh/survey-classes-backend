@@ -4,6 +4,16 @@ import { ExtractJwt, Strategy } from "passport-jwt"
 import { JwtRefreshPayload } from "../types/jwt-payload.type"
 import { Request } from "express"
 
+function extractRefreshToken(req: Request): string | null {
+    if (req?.cookies?.refreshToken) {
+        return req.cookies.refreshToken
+    }
+
+    const headerToken = req?.headers?.["x-refresh-token"]
+
+    return typeof headerToken === "string" ? headerToken : null
+}
+
 @Injectable()
 export class RefreshTokenStrategy extends PassportStrategy(Strategy, "jwt-refresh") {
     private static readonly logger = new Logger(RefreshTokenStrategy.name)
@@ -17,7 +27,7 @@ export class RefreshTokenStrategy extends PassportStrategy(Strategy, "jwt-refres
         }
 
         super({
-            jwtFromRequest: ExtractJwt.fromHeader("x-refresh-token"),
+            jwtFromRequest: extractRefreshToken,
             secretOrKey: jwtSecret,
             ignoreExpiration: false,
             passReqToCallback: true,
@@ -25,7 +35,7 @@ export class RefreshTokenStrategy extends PassportStrategy(Strategy, "jwt-refres
     }
 
     validate(req: Request, payload: JwtRefreshPayload) {
-        const refreshToken = req.headers["x-refresh-token"] as string
+        const refreshToken = extractRefreshToken(req)
         return { ...payload, refreshToken }
     }
 }
