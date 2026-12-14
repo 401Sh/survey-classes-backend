@@ -184,9 +184,20 @@ export class TypeOrmLessonRepository implements LessonRepository {
         } = filters
 
         const queryBuilder = this.lessonRepository.createQueryBuilder("lessons")
+        queryBuilder.select([
+            "lessons.id", "lessons.name", "lessons.description", "lessons.minAge", "lessons.teacher",
+            "lessons.startsAt", "lessons.endsAt",
+        ])
 
-        queryBuilder.leftJoinAndSelect("lessons.pricingTiers", "pricingTiers", "pricingTiers.isActive = true")
-        queryBuilder.leftJoinAndSelect("lessons.categories", "categories")
+        queryBuilder.leftJoin("lessons.categories", "categories")
+        queryBuilder.leftJoin("lessons.pricingTiers", "pricingTiers", "pricingTiers.isActive = true")
+        queryBuilder.leftJoin("lessons.weeklySlots", "weeklySlots", "weeklySlots.isActive = true")
+        queryBuilder.addSelect([
+            "categories.id", "categories.name",
+            "pricingTiers.id", "pricingTiers.label", "pricingTiers.price", "pricingTiers.sessionsCount",
+            "weeklySlots.id", "weeklySlots.dayOfWeek", "weeklySlots.startTime", "weeklySlots.durationMinutes",
+            "weeklySlots.address",
+        ])
 
         queryBuilder.where("lessons.isActive = true")
 
@@ -240,7 +251,6 @@ export class TypeOrmLessonRepository implements LessonRepository {
             relations: {
                 images: true,
                 categories: true,
-                pricingTiers: true,
             },
             select: {
                 id: true,
@@ -258,13 +268,6 @@ export class TypeOrmLessonRepository implements LessonRepository {
                 categories: {
                     id: true,
                     name: true,
-                },
-                pricingTiers: {
-                    id: true,
-                    label: true,
-                    price: true,
-                    sessionsCount: true,
-                    isActive: true,
                 },
             },
         })
