@@ -54,7 +54,7 @@ node -e "console.log(require('crypto').randomBytes(256).toString('base64'))"
 
 4. Запустить БД и почтовый сервер через Docker
 ```bash
-docker-compose up -d
+docker compose -f docker-compose.db.yml -f docker-compose.dev.yml up -d
 ```
 
 5. Выполнить миграцию для генерации таблиц в БД
@@ -67,6 +67,7 @@ npm run db:migrate
 
 6. (Опционально) Заполнить БД тестовыми данными для разработки и тестирования фронтенда
 ```bash
+# seed нельзя выполнить при NODE_ENV=production
 npm run db:seed          # заполняет только пустую БД
 npm run db:seed:fresh    # очищает ВСЕ таблицы и заполняет заново
 npm run db:seed -- --bulk  # дополнительно создаёт 24 занятия для проверки пагинации
@@ -84,6 +85,12 @@ Seed не запускается при `NODE_ENV=production`. Для карти
 
 ---
 ---
+
+### Запуск БД отдельно
+
+```bash
+docker compose -f docker-compose.db.yml up -d
+```
 
 ### Режим разработки
 
@@ -111,6 +118,36 @@ Swagger документация доступна по адресу: `http://{HO
 
 ```bash
 npm run test
+```
+
+## Запуск в Docker
+
+1. Настроить .env по примеру example.docker.env
+
+2. Запустить нужный docker compose одной из трех команд ниже
+
+```bash
+# запуск только контейнера с сервером
+docker compose up -d --build
+
+# запуск контейнера с сервером и базой данных
+docker compose -f docker-compose.yml -f docker-compose.db.yml up -d --build
+
+# запуск контейнера с сервером, базой данных и локальным окружением (mailhog и adminer)
+docker compose -f docker-compose.yml -f docker-compose.db.yml -f docker-compose.dev.yml up -d --build
+```
+
+3. Выполнить миграцию для генерации таблиц в БД
+
+```bash
+docker compose exec app npm run db:migrate:docker
+```
+
+4. (Опционально) Заполнить БД тестовыми данными для разработки и тестирования фронтенда
+
+```bash
+# seed нельзя выполнить при NODE_ENV=production
+docker compose exec app npm run db:seed:docker
 ```
 
 ## Структура БД
@@ -145,10 +182,12 @@ src/
 ├── media/                 — работа с файлами
 └── common/                — общие утилиты и константы
 
-.env.example
+example.env
+example.docker.env
 docker-compose.yml
 tsconfig.json
 package.json
+vitest.config.ts
 ```
 
 ## Security — OWASP Top 10 Coverage
