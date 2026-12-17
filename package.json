@@ -19,7 +19,9 @@
     "db:revert": "nest build && typeorm migration:revert -d dist/database/data-source.js",
     "db:show": "nest build && typeorm migration:show -d dist/database/data-source.js",
     "db:seed": "nest build && node dist/database/seeds/seed.js",
-    "db:seed:fresh": "nest build && node dist/database/seeds/seed.js --fresh"
+    "db:seed:fresh": "nest build && node dist/database/seeds/seed.js --fresh",
+    "db:migrate:docker": "typeorm migration:run -d dist/database/data-source.js",
+    "db:seed:docker": "node dist/database/seeds/seed.js"
   },
   "devDependencies": {
     "@nestjs/cli": "^11.0.16",

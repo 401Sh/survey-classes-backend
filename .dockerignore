@@ -1,0 +1,34 @@
+# зависимости и артефакты сборки
+node_modules
+dist
+coverage
+npm-debug.log*
+
+# секреты и конфиги окружения
+.env
+.env.*
+example.env
+
+# тесты
+**/*.spec.ts
+**/*.test.ts
+**/tests
+**/__tests__
+vitest.config.*
+
+# папка статики
+uploads
+
+# git и редакторы
+.git
+.gitignore
+.vscode
+.idea
+.DS_Store
+
+# файлы docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+README.md

@@ -1,34 +1,15 @@
+name: nest
+
 services:
-  db:
-    image: mariadb
-    container_name: mariadb
-    environment:
-      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
-      MYSQL_DATABASE: ${DB_NAME}
-      MYSQL_USER: ${DB_USERNAME}
-      MYSQL_PASSWORD: ${DB_PASSWORD}
+  app:
+    build: .
+    container_name: nest_app
+    env_file: .env
     ports:
-      - "127.0.0.1:3306:3306"
+      - "${HOST_PORT:-8000}:8000"
     volumes:
-      - db_data:/var/lib/mysql
-    restart: unless-stopped
-
-  adminer:
-    image: adminer
-    container_name: adminer
-    ports:
-      - "127.0.0.1:8080:8080"
-    restart: unless-stopped
-    depends_on:
-      - db
-
-  mailhog:
-    image: mailhog/mailhog
-    container_name: mailhog
-    ports:
-      - "127.0.0.1:1025:1025"
-      - "127.0.0.1:8025:8025"
+      - uploads_data:/app/uploads
     restart: unless-stopped
 
 volumes:
-  db_data:
+  uploads_data:
