@@ -1,6 +1,6 @@
 import { ChildrenService } from "../services/children.service"
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Request } from "@nestjs/common"
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiSecurity } from "@nestjs/swagger"
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { CreateChildBodyDto, UpdateChildBodyDto } from "../dto"
 
 @Controller("users/me/children")
@@ -8,7 +8,6 @@ export class ChildrenController {
     constructor(private childrenService: ChildrenService) {}
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Создание ребенка пользователя",
     })
@@ -31,7 +30,6 @@ export class ChildrenController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех детей пользователя",
     })
@@ -46,7 +44,6 @@ export class ChildrenController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение данных ребенка пользователя",
     })
@@ -70,7 +67,6 @@ export class ChildrenController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Обновление данных ребенка пользователя",
     })
@@ -102,7 +98,6 @@ export class ChildrenController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Удаление ребенка пользователя",
     })

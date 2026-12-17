@@ -1,6 +1,6 @@
 import { Controller, Get, Param, ParseIntPipe, Patch, Query } from "@nestjs/common"
 import { ManageEnrollmentsService } from "../services/manage-enrollments.service"
-import { ApiBearerAuth, ApiOperation, ApiParam, ApiSecurity } from "@nestjs/swagger"
+import { ApiBearerAuth, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { GetManageEnrollmentListQueryDto } from "../dto"
 import { Roles } from "src/common/decorators/role.decorator"
 import { UserRole } from "src/users/enums/user-role.enum"
@@ -11,7 +11,6 @@ export class ManageEnrollmentsController {
     constructor(private manageEnrollmentsService: ManageEnrollmentsService) {}
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех существующих записей на занятия",
     })
@@ -24,7 +23,6 @@ export class ManageEnrollmentsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение записи на занятие",
     })
@@ -43,7 +41,6 @@ export class ManageEnrollmentsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Принятие записи на занятие",
     })
@@ -64,7 +61,6 @@ export class ManageEnrollmentsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Приостановление записи на занятие",
     })
@@ -85,7 +81,6 @@ export class ManageEnrollmentsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Возобновление записи на занятие",
     })

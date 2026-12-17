@@ -1,5 +1,5 @@
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Query } from "@nestjs/common"
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiSecurity } from "@nestjs/swagger"
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { ManageAttendancesService } from "../services/manage-attendances.service"
 import { Roles } from "src/common/decorators/role.decorator"
 import { UserRole } from "src/users/enums/user-role.enum"
@@ -11,7 +11,6 @@ export class ManageAttendancesController {
     constructor(private attendancesService: ManageAttendancesService) {}
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех посещений занятий",
     })
@@ -24,7 +23,6 @@ export class ManageAttendancesController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Обновление данных посещения занятия",
     })
@@ -53,7 +51,6 @@ export class ManageAttendancesController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Удаление посещения занятия",
     })

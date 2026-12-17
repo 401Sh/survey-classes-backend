@@ -1,14 +1,13 @@
 import { Controller, Get, Param, ParseIntPipe, Query } from "@nestjs/common"
 import { LessonsService } from "../services/lessons.service"
 import { Public } from "src/common/decorators/public.decorator"
-import { ApiOperation, ApiParam, ApiSecurity } from "@nestjs/swagger"
+import { ApiOperation, ApiParam } from "@nestjs/swagger"
 import { GetLessonListQueryDto, GetScheduleOverrideQueryDto } from "../dto"
 
 @Controller("lessons")
 export class LessonsController {
     constructor(private lessonService: LessonsService) {}
 
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех существующих занятий",
     })
@@ -21,7 +20,6 @@ export class LessonsController {
     }
 
 
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение занятия по ID",
     })
@@ -40,7 +38,6 @@ export class LessonsController {
     }
 
 
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение расписания занятий по дням недели и временных изменений расписания",
     })
@@ -62,7 +59,6 @@ export class LessonsController {
     }
 
 
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех цен занятий",
     })

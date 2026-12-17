@@ -22,7 +22,6 @@ import {
     GLOBAL_THROTTLE_NAME,
     GLOBAL_THROTTLE_TTL,
 } from "./common/constants/throttle.constant"
-import { ApiKeyGuard } from "./common/guards/api-key.guard"
 
 @Module({
     imports: [
@@ -67,10 +66,6 @@ import { ApiKeyGuard } from "./common/guards/api-key.guard"
         {
             provide: APP_GUARD,
             useClass: ThrottlerGuard,
-        },
-        {
-            provide: APP_GUARD,
-            useClass: ApiKeyGuard,
         },
     ],
 })

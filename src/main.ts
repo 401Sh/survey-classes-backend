@@ -11,6 +11,8 @@ const port = process.env.PORT || 3000
 
 const logLevels = process.env.LOG_LEVEL?.split(",") as LogLevel[] || ["log", "error", "warn"]
 
+const envType = process.env.NODE_ENV || "production"
+
 async function bootstrap() {
     const app = await NestFactory.create(AppModule)
 
@@ -25,23 +27,23 @@ async function bootstrap() {
     app.setGlobalPrefix("api/v1")
     app.useLogger(logLevels)
 
-    const swaggerConfig = new DocumentBuilder()
-        .setDescription("API documentation")
-        .setVersion("1.0")
-        .addApiKey(
-            { type: "apiKey", in: "header", name: "x-api-key" },
-            "api-key",
-        )
-        .addBearerAuth()
-        .build()
+    if (envType !== "production") {
+        const swaggerConfig = new DocumentBuilder()
+            .setDescription("API documentation")
+            .setVersion("1.0")
+            .addBearerAuth()
+            .build()
 
-    const document = SwaggerModule.createDocument(app, swaggerConfig)
-  
-    SwaggerModule.setup("api/v1/docs", app, document)
+        const document = SwaggerModule.createDocument(app, swaggerConfig)
+        SwaggerModule.setup("api/v1/docs", app, document)
+    }
 
     await app.listen(port, host).then(() => {
         Logger.log(`http://${host}:${port}/api/v1 - server start`)
-        Logger.log(`http://${host}:${port}/api/v1/docs - swagger start`)
+
+        if (envType !== "production") {
+            Logger.log(`http://${host}:${port}/api/v1/docs - swagger start`)
+        }
     })
 }
 bootstrap()

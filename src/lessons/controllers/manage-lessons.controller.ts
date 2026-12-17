@@ -2,8 +2,7 @@ import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Query,
 import { ManageLessonsService } from "../services/manage-lessons.service"
 import { UserRole } from "src/users/enums/user-role.enum"
 import { Roles } from "src/common/decorators/role.decorator"
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam, ApiSecurity } from "@nestjs/swagger"
-import { ScheduleOverrideStatus } from "../enums/schedule-override-status.enum"
+import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import {
     CreateLessonBodyDto,
     CreatePricingTierBodyDto,
@@ -22,7 +21,6 @@ export class ManageLessonsController {
     constructor(private manageLessonsService: ManageLessonsService) {}
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Создание занятия",
     })
@@ -44,7 +42,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Создание тарифа оплаты",
     })
@@ -71,7 +68,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Создание расписания занятия",
     })
@@ -98,7 +94,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Создание временного изменения расписания",
     })
@@ -125,7 +120,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех существующих занятий",
     })
@@ -138,7 +132,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение занятия по ID",
     })
@@ -157,7 +150,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех тарифов оплаты для занятия",
     })
@@ -179,7 +171,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение всех дней недели, в которые проходит занятие",
     })
@@ -201,7 +192,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Получение измененных дат занятий",
     })
@@ -223,7 +213,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Обновление занятия",
     })
@@ -252,7 +241,6 @@ export class ManageLessonsController {
 
 
     @ApiBearerAuth()
-    @ApiSecurity("api-key")
     @ApiOperation({
         summary: "Удаление занятия",
     })
