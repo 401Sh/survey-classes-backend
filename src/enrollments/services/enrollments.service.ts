@@ -5,7 +5,16 @@ import { ChildrenInternalService } from "src/users/services/children-internal.se
 import { LessonsInternalService } from "src/lessons/services/lessons-internal.service"
 import { LessonPricingTiersInternalService } from "src/lessons/services/lesson-pricing-tiers-internal.service"
 import { IEnrollmentsService } from "../interfaces/enrollments-service.interface"
-import { CreateEnrollmentBodyDto, CreateEnrollmentSubscriptionBodyDto, GetEnrollmentListQueryDto } from "../dto"
+import {
+    CreateEnrollmentBodyDto,
+    CreateEnrollmentSubscriptionBodyDto,
+    EnrollmentDetailedResponseDto,
+    EnrollmentListResponseDto,
+    EnrollmentResponseDto,
+    EnrollmentSubscriptionResponseDto,
+    GetEnrollmentListQueryDto,
+    SubscriptionResponseDto,
+} from "../dto"
 import { EnrollmentRepository } from "../abstracts/enrollment-repository.abstract"
 import { SubscriptionRepository } from "../abstracts/subscription-repository.abstract"
 
@@ -22,7 +31,7 @@ export class EnrollmentsService implements IEnrollmentsService {
         private readonly pricingTiersService: LessonPricingTiersInternalService,
     ) {}
 
-    async create(userId: number, data: CreateEnrollmentBodyDto) {
+    async create(userId: number, data: CreateEnrollmentBodyDto): Promise<EnrollmentResponseDto> {
         const { lessonId, childId } = data
 
         // check that the child belongs to the user
@@ -51,7 +60,11 @@ export class EnrollmentsService implements IEnrollmentsService {
     }
 
 
-    async createSubscription(userId: number, enrollmentId: number, data: CreateEnrollmentSubscriptionBodyDto) {
+    async createSubscription(
+        userId: number,
+        enrollmentId: number,
+        data: CreateEnrollmentSubscriptionBodyDto,
+    ): Promise<SubscriptionResponseDto> {
         const { pricingTierId } = data
 
         // check and get enrollment with
@@ -77,7 +90,7 @@ export class EnrollmentsService implements IEnrollmentsService {
     }
 
 
-    async findAll(userId: number, query: GetEnrollmentListQueryDto) {
+    async findAll(userId: number, query: GetEnrollmentListQueryDto): Promise<EnrollmentListResponseDto> {
         const [enrollments, totalCount] = await this.enrollmentRepository.findPageByUserId(userId, query)
         const totalPagesAmount = Math.ceil(totalCount / query.limit)
 
@@ -93,7 +106,7 @@ export class EnrollmentsService implements IEnrollmentsService {
     }
 
 
-    async findById(userId: number, enrollmentId: number) {
+    async findById(userId: number, enrollmentId: number): Promise<EnrollmentDetailedResponseDto> {
         const enrollment = await this.enrollmentRepository.findByIdAndUserIdWithDetails(enrollmentId, userId)
 
         if (!enrollment) {
@@ -106,9 +119,13 @@ export class EnrollmentsService implements IEnrollmentsService {
     }
 
 
-    async findAllSubscriptionsByEnrollmentId(userId: number, enrollmentId: number) {
-        const subscriptions = await this.findAllSubscriptionsByEnrollmentIdAndUserId(userId, enrollmentId)
+    async findAllSubscriptionsByEnrollmentId(
+        userId: number,
+        enrollmentId: number
+    ): Promise<EnrollmentSubscriptionResponseDto[]> {
+        const subscriptions = await this.subscriptionRepository.findAllByEnrollmentIdAndUserId(enrollmentId, userId)
 
+        this.logger.debug("Get subscription list: ", subscriptions)
         return subscriptions
     }
 
@@ -156,14 +173,6 @@ export class EnrollmentsService implements IEnrollmentsService {
         }
 
         return enrollment
-    }
-
-
-    private async findAllSubscriptionsByEnrollmentIdAndUserId(userId: number, enrollmentId: number) {
-        const subscriptions = await this.subscriptionRepository.findAllByEnrollmentIdAndUserId(enrollmentId, userId)
-
-        this.logger.debug("Get subscription list: ", subscriptions)
-        return subscriptions
     }
 
 

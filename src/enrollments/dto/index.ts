@@ -8,3 +8,9 @@ export { GetManageSubscriptionListQueryDto } from "./get-manage-subscription-lis
 export { PayFullPriceSubscriptionPaymentBodyDto } from "./pay-full-price-subscription-payment-body.dto"
 export { RefundSubscriptionPaymentBodyDto } from "./refund-subscription-payment-body.dto"
 export { UpdateAttendanceBodyDto } from "./update-attendance-body.dto"
+
+export { EnrollmentDetailedResponseDto } from "./responses/enrollment-detailed-response.dto"
+export { EnrollmentListResponseDto } from "./responses/enrollment-list-response.dto"
+export { EnrollmentResponseDto } from "./responses/enrollment-response.dto"
+export { EnrollmentSubscriptionResponseDto } from "./responses/subscription-list-response.dto"
+export { SubscriptionResponseDto } from "./responses/subscription-response.dto"

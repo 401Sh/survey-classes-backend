@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import {
+    CreatedSubscriptionData,
     CreateSubscriptionData,
     SubscriptionListFilters,
     SubscriptionRepository,
@@ -8,6 +9,7 @@ import {
 import { SubscriptionEntity } from "../entities/subscription.entity"
 import { InjectRepository } from "@nestjs/typeorm"
 import { Repository } from "typeorm"
+import { SortDirection } from "src/common/enums/sort-direction.enum"
 
 @Injectable()
 export class TypeOrmSubscriptionRepository implements SubscriptionRepository {
@@ -20,14 +22,25 @@ export class TypeOrmSubscriptionRepository implements SubscriptionRepository {
         enrollmentId: number,
         pricingTierId: number,
         data: CreateSubscriptionData,
-    ): Promise<SubscriptionEntity> {
+    ): Promise<CreatedSubscriptionData> {
         const subscription = await this.subscriptionRepository.save({
             ...data,
             enrollment: { id: enrollmentId },
             pricingTier: { id: pricingTierId },
         })
 
-        return subscription
+        return {
+            id: subscription.id,
+            isActive: subscription.isActive,
+            paymentStatus: subscription.paymentStatus,
+            priceSnapshot: subscription.priceSnapshot,
+            paidAmount: subscription.paidAmount,
+            paidAt: subscription.paidAt,
+            sessionsTotal: subscription.sessionsTotal,
+            sessionsLeft: subscription.sessionsLeft,
+            refundedAmount: subscription.refundedAmount,
+            refundedAt: subscription.refundedAt,
+        }
     }
 
 
@@ -67,11 +80,15 @@ export class TypeOrmSubscriptionRepository implements SubscriptionRepository {
             },
             select: {
                 id: true,
+                isActive: true,
                 paymentStatus: true,
                 priceSnapshot: true,
                 paidAmount: true,
+                paidAt: true,
                 sessionsTotal: true,
                 sessionsLeft: true,
+                refundedAmount: true,
+                refundedAt: true,
                 pricingTier: {
                     id: true,
                     label: true,
@@ -81,6 +98,9 @@ export class TypeOrmSubscriptionRepository implements SubscriptionRepository {
             relations: {
                 pricingTier: true,
             },
+            order: {
+                createdAt: SortDirection.DESC,
+            }
         })
 
         return subscriptions

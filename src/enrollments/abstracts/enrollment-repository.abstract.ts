@@ -27,9 +27,14 @@ export type CreateEnrollmentData = {
     status: EnrollmentStatus,
 }
 
+export type CreatedEnrollmentData = Pick<
+    EnrollmentEntity,
+    "id" | "enrolledAt" | "status" | "consentedAt" | "isConsented"
+>
+
 export abstract class EnrollmentRepository {
     // public
-    abstract create(data: CreateEnrollmentData): Promise<EnrollmentEntity>
+    abstract create(data: CreateEnrollmentData): Promise<CreatedEnrollmentData>
     abstract findByIdAndUserIdWithDetails(id: number, userId: number): Promise<EnrollmentEntity | null>
     abstract findActiveByIdAndUserIdWithLesson(id: number, userId: number): Promise<EnrollmentEntity | null>
     abstract findPageByUserId(

@@ -55,7 +55,7 @@ export class GetManageSubscriptionListQueryDto {
     dateTo?: Date
 
     @ApiPropertyOptional({
-        description: "Было ли тариф оплачен",
+        description: "Был ли тариф оплачен",
         example: PaymentStatus.PAID,
         enum: PaymentStatus,
     })

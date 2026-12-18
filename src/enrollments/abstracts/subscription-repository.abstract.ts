@@ -29,13 +29,27 @@ export type SubscriptionUpdateData = {
     sessionsLeft?: number,
 }
 
+export type CreatedSubscriptionData = Pick<
+    SubscriptionEntity,
+    | "id"
+    | "isActive"
+    | "paymentStatus"
+    | "priceSnapshot"
+    | "paidAmount"
+    | "paidAt"
+    | "sessionsTotal"
+    | "sessionsLeft"
+    | "refundedAmount"
+    | "refundedAt"
+>
+
 export abstract class SubscriptionRepository {
     // public
     abstract create(
         enrollmentId: number,
         pricingTierId: number,
         data: CreateSubscriptionData,
-    ): Promise<SubscriptionEntity>
+    ): Promise<CreatedSubscriptionData>
     abstract findAllByEnrollmentIdAndUserId(enrollmentId: number, userId: number): Promise<SubscriptionEntity[]>
 
     // manage

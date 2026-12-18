@@ -1,5 +1,6 @@
 import { Injectable } from "@nestjs/common"
 import {
+    CreatedEnrollmentData,
     CreateEnrollmentData,
     EnrollmentListFilters,
     EnrollmentRepository,
@@ -17,7 +18,7 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
         private enrollmentRepository: Repository<EnrollmentEntity>,
     ) {}
 
-    async create(data: CreateEnrollmentData): Promise<EnrollmentEntity> {
+    async create(data: CreateEnrollmentData): Promise<CreatedEnrollmentData> {
         const { userId, childId, lessonId, ...enrollmentData } = data
 
         const enrollment = await this.enrollmentRepository.save({
@@ -27,7 +28,13 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
             lesson: { id: lessonId },
         })
 
-        return enrollment
+        return {
+            id: enrollment.id,
+            enrolledAt: enrollment.enrolledAt,
+            status: enrollment.status,
+            consentedAt: enrollment.consentedAt,
+            isConsented: enrollment.isConsented,
+        }
     }
 
 
@@ -59,23 +66,17 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
         const enrollment = await this.enrollmentRepository.findOne({
             where: {
                 id,
-                child: {
-                    user: { id: userId },
-                },
+                user: { id: userId },
             },
             relations: {
                 child: true,
                 lesson: true,
-                subscriptions: {
-                    attendances: true,
-                    pricingTier: true,
-                },
+                subscriptions: true,
             },
             select: {
                 id: true,
                 status: true,
                 enrolledAt: true,
-                consentedAt: true,
                 child: {
                     id: true,
                     firstName: true,
@@ -88,23 +89,12 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
                 },
                 subscriptions: {
                     id: true,
+                    isActive: true,
                     paymentStatus: true,
+                    priceSnapshot: true,
                     paidAmount: true,
                     sessionsTotal: true,
                     sessionsLeft: true,
-                    createdAt: true,
-                    pricingTier: {
-                        id: true,
-                        label: true,
-                        price: true,
-                        sessionsCount: true,
-                    },
-                    attendances: {
-                        id: true,
-                        date: true,
-                        isPresent: true,
-                        note: true,
-                    },
                 },
             },
         })
@@ -145,14 +135,17 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
         } = filters
 
         const queryBuilder = this.enrollmentRepository.createQueryBuilder("enrollments")
+        queryBuilder.select(["enrollments.id", "enrollments.enrolledAt", "enrollments.status"])
 
-        queryBuilder.leftJoinAndSelect("enrollments.subscriptions", "subscriptions")
         queryBuilder.leftJoin("enrollments.user", "users")
         queryBuilder.leftJoin("enrollments.child", "children")
         queryBuilder.leftJoin("enrollments.lesson", "lessons")
+        queryBuilder.leftJoin("enrollments.subscriptions", "subscriptions", "subscriptions.isActive = true")
         queryBuilder.addSelect([
             "children.id", "children.firstName", "children.secondName",
             "lessons.id", "lessons.name",
+            "subscriptions.id", "subscriptions.isActive", "subscriptions.paymentStatus",
+            "subscriptions.sessionsTotal", "subscriptions.sessionsLeft",
         ])
 
         queryBuilder.where("users.id = :userId", { userId })
