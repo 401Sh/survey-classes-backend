@@ -1,4 +1,14 @@
-import { ArrayUnique, IsArray, IsBoolean, IsDate, IsEnum, IsInt, IsOptional, IsString, MaxLength } from "class-validator"
+import {
+    ArrayUnique,
+    IsArray,
+    IsBoolean,
+    IsDate,
+    IsEnum,
+    IsInt,
+    IsOptional,
+    IsString,
+    MaxLength,
+} from "class-validator"
 import { Transform, Type } from "class-transformer"
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
 import { LABEL_MAX_LENGTH, TEXT_MAX_LENGTH } from "src/common/constants/dto-request-limits.constant"

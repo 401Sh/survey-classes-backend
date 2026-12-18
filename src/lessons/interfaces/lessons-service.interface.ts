@@ -1,13 +1,15 @@
-import { PaginatedResult } from "src/common/interfaces/paginated-result.interface"
 import { GetLessonListQueryDto } from "../dto/get-lesson-list-query.dto"
-import { LessonPricingTierEntity } from "../entities/lesson-pricing-tier.entity"
-import { LessonEntity } from "../entities/lesson.entity"
-import { LessonSchedules } from "./lesson-shedules.interface"
-import { GetScheduleOverrideQueryDto } from "../dto"
+import {
+    GetScheduleOverrideQueryDto,
+    LessonListResponseDto,
+    LessonResponseDto,
+    LessonScheduleResponseDto,
+    PricingTierResponseDto,
+} from "../dto"
 
 export interface ILessonsService {
-    findAll(query: GetLessonListQueryDto): Promise<PaginatedResult<LessonEntity>>
-    findById(id: number): Promise<LessonEntity>
-    findSchedulesByLessonId(lessonId: number, query: GetScheduleOverrideQueryDto): Promise<LessonSchedules>
-    findPricingTiersByLessonId(lessonId: number): Promise<LessonPricingTierEntity[]>
+    findAll(query: GetLessonListQueryDto): Promise<LessonListResponseDto>
+    findById(id: number): Promise<LessonResponseDto>
+    findSchedulesByLessonId(lessonId: number, query: GetScheduleOverrideQueryDto): Promise<LessonScheduleResponseDto>
+    findPricingTiersByLessonId(lessonId: number): Promise<PricingTierResponseDto[]>
 }

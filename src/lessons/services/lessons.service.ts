@@ -1,7 +1,13 @@
 import { Injectable, Logger, NotFoundException } from "@nestjs/common"
-import { LessonEntity } from "../entities/lesson.entity"
 import { ILessonsService } from "../interfaces/lessons-service.interface"
-import { GetLessonListQueryDto, GetScheduleOverrideQueryDto } from "../dto"
+import {
+    GetLessonListQueryDto,
+    GetScheduleOverrideQueryDto,
+    LessonListResponseDto,
+    LessonResponseDto,
+    LessonScheduleResponseDto,
+    PricingTierResponseDto,
+} from "../dto"
 import { LessonRepository } from "../abstracts/lesson-repository.abstract"
 import { PricingTierRepository } from "../abstracts/pricing-tier-repository.abstract"
 import { WeeklySlotRepository } from "../abstracts/weekly-slot-repository.abstract"
@@ -18,7 +24,7 @@ export class LessonsService implements ILessonsService {
         private readonly pricingTierRepository: PricingTierRepository,
     ) {}
 
-    async findAll(query: GetLessonListQueryDto) {
+    async findAll(query: GetLessonListQueryDto): Promise<LessonListResponseDto> {
         const [lessons, totalCount] = await this.lessonRepository.findActivePage(query)
         const totalPagesAmount = Math.ceil(totalCount / query.limit)
 
@@ -34,7 +40,7 @@ export class LessonsService implements ILessonsService {
     }
 
 
-    async findById(id: number): Promise<LessonEntity>{
+    async findById(id: number): Promise<LessonResponseDto>{
         const lesson = await this.lessonRepository.findActiveByIdWithDetails(id)
     
         if (!lesson) {
@@ -47,7 +53,10 @@ export class LessonsService implements ILessonsService {
     }
 
 
-    async findSchedulesByLessonId(lessonId: number, query: GetScheduleOverrideQueryDto) {
+    async findSchedulesByLessonId(
+        lessonId: number,
+        query: GetScheduleOverrideQueryDto,
+    ): Promise<LessonScheduleResponseDto> {
         const { dateFrom, dateTo } = query
 
         const [weeklySlots, overrides] = await Promise.all([
@@ -59,7 +68,7 @@ export class LessonsService implements ILessonsService {
     }
 
 
-    async findPricingTiersByLessonId(lessonId: number) {
+    async findPricingTiersByLessonId(lessonId: number): Promise<PricingTierResponseDto[]> {
         const pricingTiers = await this.pricingTierRepository.findActiveByLessonId(lessonId)
 
         return pricingTiers
