@@ -116,7 +116,7 @@ export class TokensService implements ITokensService {
     }
 
 
-    private async getTokens(userId: number, role: UserRole): Promise<JWTTokensReturnDto> {
+    private async getTokens(userId: number, role: UserRole): Promise<Required<JWTTokensReturnDto>> {
 
         const [accessToken, refreshToken] = await Promise.all([
             this.jwtService.signAsync(

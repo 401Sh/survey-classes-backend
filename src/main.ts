@@ -3,6 +3,7 @@ import { AppModule } from "./app.module"
 import * as dotenv from "dotenv"
 import { Logger, LogLevel, ValidationPipe } from "@nestjs/common"
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger"
+import cookieParser from "cookie-parser"
 
 dotenv.config()
 
@@ -23,6 +24,14 @@ async function bootstrap() {
             forbidNonWhitelisted: true,
         }),
     )
+
+    app.use(cookieParser())
+    app.enableCors({
+        origin: "http://localhost:5173",
+        methods: "GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS",
+        allowedHeaders: "Content-Type, Accept, Authorization, x-api-key, x-fingerprint",
+        credentials: true,
+    })
 
     app.setGlobalPrefix("api/v1")
     app.useLogger(logLevels)

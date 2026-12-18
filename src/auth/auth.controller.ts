@@ -1,8 +1,27 @@
-import { Body, Controller, Ip, Post, Headers, Res, Request, HttpStatus, UseGuards, Delete } from "@nestjs/common"
+import {
+    Body,
+    Controller,
+    Ip,
+    Post,
+    Headers,
+    Res,
+    Request,
+    HttpStatus,
+    UseGuards,
+    Delete,
+    UseInterceptors,
+} from "@nestjs/common"
 import { AuthService } from "./auth.service"
 import { Response } from "express"
 import { RefreshTokenGuard } from "../common/guards/refresh-token.guard"
-import { ApiBearerAuth, ApiBody, ApiHeader, ApiOperation, ApiResponse } from "@nestjs/swagger"
+import {
+    ApiBearerAuth,
+    ApiBody,
+    ApiCookieAuth,
+    ApiHeader,
+    ApiOperation,
+    ApiResponse,
+} from "@nestjs/swagger"
 import { Public } from "src/common/decorators/public.decorator"
 import { Throttle } from "@nestjs/throttler"
 import { AUTH_THROTTLE_LIMIT, AUTH_THROTTLE_TTL } from "src/common/constants/throttle.constant"
@@ -15,6 +34,8 @@ import {
     SignUpConfirmDto,
     SignUpDto
 } from "./dto"
+import { TokenResponseInterceptor } from "./interceptors/token-response.interceptor"
+import { REFRESH_COOKIE_NAME, REFRESH_COOKIE_OPTIONS } from "src/common/configs/cookie.config"
 
 @Throttle({ default: {
     ttl: AUTH_THROTTLE_TTL,
@@ -74,12 +95,12 @@ export class AuthController {
     })
     @Public()
     @Post("signup/confirm")
+    @UseInterceptors(TokenResponseInterceptor)
     async confirmEmail(
         @Headers("user-agent") userAgent: string,
         @Headers("x-fingerprint") fingerprint: string,
         @Ip() ip: string,
         @Body() signUpConfirmDto: SignUpConfirmDto,
-        @Res() res: Response,
     ) {
         const tokens = await this.authService.confirmEmail(
             signUpConfirmDto,
@@ -88,10 +109,10 @@ export class AuthController {
             fingerprint,
         )
     
-        return res.json({
+        return {
             accessToken: tokens.accessToken,
             refreshToken: tokens.refreshToken,
-        })
+        }
     }
 
 
@@ -122,12 +143,12 @@ export class AuthController {
     })
     @Public()
     @Post("signin")
+    @UseInterceptors(TokenResponseInterceptor)
     async signin(
         @Headers("user-agent") userAgent: string,
         @Headers("x-fingerprint") fingerprint: string,
         @Ip() ip: string,
         @Body() signInDto: SignInDto,
-        @Res() res: Response,
     ) {
         const tokens = await this.authService.signIn(
             signInDto,
@@ -136,10 +157,10 @@ export class AuthController {
             fingerprint,
         )
 
-        return res.json({
+        return {
             accessToken: tokens.accessToken,
             refreshToken: tokens.refreshToken,
-        })
+        }
     }
 
 
@@ -228,22 +249,23 @@ export class AuthController {
     @ApiHeader({
         name: "x-refresh-token",
         description: "Refresh токен",
-        required: true,
+        required: false,
     })
+    @ApiCookieAuth("refreshToken")
     @ApiResponse({
         status: HttpStatus.OK,
-        description: "Токены обновлены",
+        description: "Токены обновлены (для браузера refreshToken передается в Set-Cookie)",
         type: JWTTokensReturnDto,
     })
     @Public()
     @Post("refresh")
     @UseGuards(RefreshTokenGuard)
+    @UseInterceptors(TokenResponseInterceptor)
     async refreshTokens(
         @Request() req,
         @Headers("user-agent") userAgent: string,
         @Headers("x-fingerprint") fingerprint: string,
         @Ip() ip: string,
-        @Res() res: Response,
     ) {
         const { sub: userId, refreshToken } = req.user
 
@@ -255,10 +277,10 @@ export class AuthController {
             fingerprint,
         )
 
-        return res.json({
+        return {
             accessToken: tokens.accessToken,
             refreshToken: tokens.refreshToken,
-        })
+        }
     }
 
 
@@ -285,6 +307,9 @@ export class AuthController {
         const userId = req.user.sub
 
         await this.authService.deleteSession(userId, fingerprint)
+
+        const { maxAge, ...clearCookieOptions } = REFRESH_COOKIE_OPTIONS
+        res.clearCookie(REFRESH_COOKIE_NAME, clearCookieOptions)
 
         return res.status(HttpStatus.OK).send({
             message: "Succesfully logout",
