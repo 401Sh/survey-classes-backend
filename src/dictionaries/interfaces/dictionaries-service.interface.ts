@@ -1,5 +1,5 @@
-import { CategoryEntity } from "../entities/category.entity"
+import { CategoryResponseDto } from "../dto"
 
 export interface IDictionariesService {
-    findAllCategories(): Promise<CategoryEntity[]>
+    findAllCategories(): Promise<CategoryResponseDto[]>
 }

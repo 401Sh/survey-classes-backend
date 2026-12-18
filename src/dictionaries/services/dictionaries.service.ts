@@ -1,7 +1,7 @@
 import { Injectable, Logger } from "@nestjs/common"
-import { CategoryEntity } from "../entities/category.entity"
 import { IDictionariesService } from "../interfaces/dictionaries-service.interface"
 import { DictionaryRepository } from "../abstracts/dictionary-repository.abstract"
+import { CategoryResponseDto } from "../dto"
 
 @Injectable()
 export class DictionariesService implements IDictionariesService {
@@ -10,7 +10,7 @@ export class DictionariesService implements IDictionariesService {
     constructor(private readonly dictionaryRepository: DictionaryRepository) {}
 
 
-    async findAllCategories(): Promise<CategoryEntity[]> {
+    async findAllCategories(): Promise<CategoryResponseDto[]> {
         const categories = await this.dictionaryRepository.findAllSimplified()
 
         this.logger.debug("Get category list: ", categories)
