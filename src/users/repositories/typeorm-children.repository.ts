@@ -1,5 +1,10 @@
 import { Injectable } from "@nestjs/common"
-import { ChildData, ChildRepository, CreateChildData } from "../abstracts/child-repository.abstract"
+import {
+    ChildData,
+    ChildRepository,
+    CreateChildData,
+    CreatedChildData,
+} from "../abstracts/child-repository.abstract"
 import { UserChildEntity } from "../entities/user-child.entity"
 import { InjectRepository } from "@nestjs/typeorm"
 import { Not, Repository } from "typeorm"
@@ -12,13 +17,18 @@ export class TypeOrmChildRepository implements ChildRepository {
         private readonly childRepository: Repository<UserChildEntity>,
     ) {}
 
-    async create(userId: number, data: CreateChildData): Promise<UserChildEntity> {
+    async create(userId: number, data: CreateChildData): Promise<CreatedChildData> {
         const child = await this.childRepository.save({
             ...data,
             user: { id: userId },
         })
 
-        return child
+        return {
+            id: child.id,
+            firstName: child.firstName,
+            secondName: child.secondName,
+            birthDate: child.birthDate,
+        }
     }
 
 

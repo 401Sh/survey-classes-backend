@@ -1,7 +1,8 @@
 import { ChildrenService } from "../services/children.service"
 import { Body, Controller, Delete, Get, Param, ParseIntPipe, Patch, Post, Request } from "@nestjs/common"
-import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
-import { CreateChildBodyDto, UpdateChildBodyDto } from "../dto"
+import { ApiBearerAuth, ApiBody, ApiOkResponse, ApiOperation, ApiParam } from "@nestjs/swagger"
+import { ChildResponseDto, CreateChildBodyDto, UpdateChildBodyDto } from "../dto"
+import { MessageResponseDto } from "src/common/dto/message-response.dto"
 
 @Controller("users/me/children")
 export class ChildrenController {
@@ -16,11 +17,15 @@ export class ChildrenController {
         required: true,
         type: CreateChildBodyDto,
     })
+    @ApiOkResponse({
+        description: "Данные ребенка пользователя",
+        type: ChildResponseDto,
+    })
     @Post()
     async create(
         @Request() req,
         @Body() data: CreateChildBodyDto,
-    ) {
+    ): Promise<ChildResponseDto> {
         const userId = req.user.sub
 
         const result = await this.childrenService.create(userId, data)
@@ -33,8 +38,12 @@ export class ChildrenController {
     @ApiOperation({
         summary: "Получение всех детей пользователя",
     })
+    @ApiOkResponse({
+        description: "Список детей пользователя",
+        type: [ChildResponseDto],
+    })
     @Get()
-    async findAll(@Request() req) {
+    async findAll(@Request() req): Promise<ChildResponseDto[]> {
         const userId = req.user.sub
 
         const result = await this.childrenService.findAll(userId)
@@ -53,11 +62,15 @@ export class ChildrenController {
         description: "ID ребенка",
         example: 1,
     })
+    @ApiOkResponse({
+        description: "Данные ребенка пользователя",
+        type: ChildResponseDto,
+    })
     @Get(":childId")
     async findById(
         @Request() req,
         @Param("childId", ParseIntPipe) childId: number,
-    ) {
+    ): Promise<ChildResponseDto> {
         const userId = req.user.sub
 
         const result = await this.childrenService.findById(userId, childId)
@@ -81,12 +94,16 @@ export class ChildrenController {
         required: true,
         type: UpdateChildBodyDto,
     })
+    @ApiOkResponse({
+        description: "Сообщение об удачном обновлении ребенка",
+        type: MessageResponseDto,
+    })
     @Patch(":childId")
     async update(
         @Request() req,
         @Param("childId", ParseIntPipe) childId: number,
         @Body() data: UpdateChildBodyDto,
-    ) {
+    ): Promise<MessageResponseDto> {
         const userId = req.user.sub
 
         await this.childrenService.update(userId, childId, data)
@@ -107,11 +124,15 @@ export class ChildrenController {
         description: "ID ребенка",
         example: 1,
     })
+    @ApiOkResponse({
+        description: "Сообщение об удачном удалении ребенка",
+        type: MessageResponseDto,
+    })
     @Delete(":childId")
     async remove(
         @Request() req,
         @Param("childId", ParseIntPipe) childId: number,
-    ) {
+    ): Promise<MessageResponseDto> {
         const userId = req.user.sub
 
         await this.childrenService.delete(userId, childId)

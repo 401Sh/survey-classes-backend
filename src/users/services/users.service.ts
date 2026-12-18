@@ -1,6 +1,6 @@
 import { Injectable, Logger, NotFoundException } from "@nestjs/common"
 import { IUsersService } from "../interfaces/users-service.interface"
-import { UpdateUserBodyDto } from "../dto"
+import { UpdateUserBodyDto, UserResponseDto } from "../dto"
 import { UserRepository } from "../abstracts/user-repository.abstract"
 
 @Injectable()
@@ -9,7 +9,7 @@ export class UsersService implements IUsersService {
 
     constructor(private readonly userRepository: UserRepository) {}
 
-    async updateName(userId: number, data: UpdateUserBodyDto) {
+    async updateName(userId: number, data: UpdateUserBodyDto): Promise<void> {
         const updateResult = await this.userRepository.update(userId, data)
 
         if (!updateResult) {
@@ -19,7 +19,7 @@ export class UsersService implements IUsersService {
     }
 
 
-    async findById(id: number) {
+    async findById(id: number): Promise<UserResponseDto> {
         const user = await this.userRepository.findSimplifiedById(id)
 
         if (!user) throw new NotFoundException("User not found")

@@ -1,7 +1,6 @@
-import { UpdateUserBodyDto } from "../dto"
-import { UserEntity } from "../entities/user.entity"
+import { UpdateUserBodyDto, UserResponseDto } from "../dto"
 
 export interface IUsersService {
-    findById(id: number): Promise<UserEntity>
+    findById(id: number): Promise<UserResponseDto>
     updateName(userId: number, data: UpdateUserBodyDto): Promise<void>
 }

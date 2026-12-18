@@ -14,8 +14,13 @@ export type CreateChildData = {
     birthDate: Date,
 }
 
+export type CreatedChildData = Pick<
+    UserChildEntity,
+    'id' | 'firstName' | 'secondName' | 'birthDate'
+>
+
 export abstract class ChildRepository {
-    abstract create(userId: number, data: CreateChildData): Promise<UserChildEntity>
+    abstract create(userId: number, data: CreateChildData): Promise<CreatedChildData>
     abstract findByIdAndUserId(id: number, userId: number): Promise<UserChildEntity | null>
     abstract findAllByUserId(userId: number): Promise<UserChildEntity[]>
     abstract existsNotSuspendedEnrollments(id: number): Promise<boolean>

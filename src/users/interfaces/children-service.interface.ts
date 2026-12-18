@@ -1,10 +1,9 @@
-import { CreateChildBodyDto, UpdateChildBodyDto } from "../dto"
-import { UserChildEntity } from "../entities/user-child.entity"
+import { ChildResponseDto, CreateChildBodyDto, UpdateChildBodyDto } from "../dto"
 
 export interface IChildrenService {
-    create(userId: number, data: CreateChildBodyDto): Promise<UserChildEntity>
-    findAll(userId: number): Promise<UserChildEntity[]>
-    findById(userId: number, childId: number): Promise<UserChildEntity>
+    create(userId: number, data: CreateChildBodyDto): Promise<ChildResponseDto>
+    findAll(userId: number): Promise<ChildResponseDto[]>
+    findById(userId: number, childId: number): Promise<ChildResponseDto>
     update(userId: number, childId: number, data: UpdateChildBodyDto): Promise<void>
     delete(userId: number, childId: number): Promise<void>
 }

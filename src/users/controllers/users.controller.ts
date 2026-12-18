@@ -1,7 +1,8 @@
 import { Body, Controller, Get, Patch, Request } from "@nestjs/common"
 import { UsersService } from "../services/users.service"
-import { ApiBearerAuth, ApiBody, ApiOperation } from "@nestjs/swagger"
-import { UpdateUserBodyDto } from "../dto"
+import { ApiBearerAuth, ApiBody, ApiOkResponse, ApiOperation } from "@nestjs/swagger"
+import { UpdateUserBodyDto, UserResponseDto } from "../dto"
+import { MessageResponseDto } from "src/common/dto/message-response.dto"
 
 @Controller("users/me")
 export class UsersController {
@@ -11,8 +12,12 @@ export class UsersController {
     @ApiOperation({
         summary: "Получение данных профиля",
     })
+    @ApiOkResponse({
+        description: "Данные профиля пользователя",
+        type: UserResponseDto,
+    })
     @Get()
-    async findById(@Request() req) {
+    async findById(@Request() req): Promise<UserResponseDto> {
         const userId = req.user.sub
 
         const result = await this.usersService.findById(userId)
@@ -29,6 +34,10 @@ export class UsersController {
         description: "Данные для обновления пользователя",
         required: true,
         type: UpdateUserBodyDto,
+    })
+    @ApiOkResponse({
+        description: "Сообщение об удачном обновлении профиля",
+        type: MessageResponseDto,
     })
     @Patch()
     async update(
