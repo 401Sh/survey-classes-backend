@@ -13,7 +13,7 @@ export class AttendanceEntity extends BaseEntity {
     @PrimaryGeneratedColumn()
     id: number
 
-    @Column({ type: "date" })
+    @Column({ type: "datetime" })
     date: Date
 
     @Column({ type: "bool", default: false })
