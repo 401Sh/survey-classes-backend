@@ -15,7 +15,7 @@ import {
     UpdateLessonBodyDto,
 } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/lessons")
 export class ManageLessonsController {
     constructor(private manageLessonsService: ManageLessonsService) {}

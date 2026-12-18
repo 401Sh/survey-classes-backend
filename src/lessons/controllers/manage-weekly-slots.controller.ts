@@ -5,7 +5,7 @@ import { ManageWeeklySlotsService } from "../services/manage-weekly-slots.servic
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { UpdateWeeklySlotBodyDto } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/weekly-slots")
 export class ManageWeeklySlotsController {
     constructor(private manageWeeklySlotsService: ManageWeeklySlotsService) {}

@@ -5,7 +5,7 @@ import { ManageScheduleOverridesService } from "../services/manage-schedule-over
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { UpdateScheduleOverrideBodyDto } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/schedule-overrides")
 export class ManageScheduleOverridesController {
     constructor(private manageScheduleOverridesService: ManageScheduleOverridesService) {}

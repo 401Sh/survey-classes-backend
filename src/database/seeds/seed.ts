@@ -80,9 +80,8 @@ async function seed(dataSource: DataSource) {
     const hashedPassword = await argon2.hash(PASSWORD)
 
     // ---------------------------------------------------------------- users
-    const [admin, moderator, anna, petr, olga, newcomer] = await manager.save(UserEntity, [
+    const [admin, anna, petr, olga, newcomer] = await manager.save(UserEntity, [
         { email: "admin@example.com", password: hashedPassword, firstName: "Админ", secondName: "Админов", role: UserRole.ADMIN, isEmailVerified: true },
-        { email: "moderator@example.com", password: hashedPassword, firstName: "Мария", secondName: "Модераторова", role: UserRole.MODERATOR, isEmailVerified: true },
         { email: "anna@example.com", password: hashedPassword, firstName: "Анна", secondName: "Иванова", role: UserRole.USER, isEmailVerified: true },
         { email: "petr@example.com", password: hashedPassword, firstName: "Пётр", secondName: "Сидоров", role: UserRole.USER, isEmailVerified: true },
         { email: "olga@example.com", password: hashedPassword, firstName: "Ольга", secondName: "Смирнова", role: UserRole.USER, isEmailVerified: true },
@@ -139,13 +138,13 @@ async function seed(dataSource: DataSource) {
                 description: "Создаём свои первые игры и мультфильмы в визуальной среде Scratch.",
                 isActive: true, minAge: 8, teacher: "Дмитрий Орлов",
                 startsAt: daysFromToday(14), endsAt: daysFromToday(120),
-                enrollmentMode: EnrollmentMode.MANUAL, createdBy: moderator, categories: [programming],
+                enrollmentMode: EnrollmentMode.MANUAL, createdBy: admin, categories: [programming],
             },
             {
                 name: "Фортепиано для детей",
                 description: "Индивидуальные занятия: постановка рук, нотная грамота, разучивание любимых мелодий.",
                 isActive: true, minAge: 5, teacher: "Ирина Ларина",
-                enrollmentMode: EnrollmentMode.AUTO, createdBy: moderator, categories: [music],
+                enrollmentMode: EnrollmentMode.AUTO, createdBy: admin, categories: [music],
             },
             {
                 name: "Английский для малышей",
@@ -165,7 +164,7 @@ async function seed(dataSource: DataSource) {
                 name: "Вокальная студия (черновик)",
                 description: "Набор в группу пока не открыт.",
                 isActive: false, minAge: 7, teacher: "Анастасия Звонарёва",
-                enrollmentMode: EnrollmentMode.MANUAL, createdBy: moderator, categories: [music],
+                enrollmentMode: EnrollmentMode.MANUAL, createdBy: admin, categories: [music],
             },
             {
                 // soft-deleted lesson: must not appear anywhere
@@ -433,7 +432,6 @@ async function main() {
         console.log(`All accounts use the password: ${PASSWORD}`)
         console.table([
             { email: "admin@example.com", role: "admin" },
-            { email: "moderator@example.com", role: "moderator" },
             { email: "anna@example.com", role: "user (2 children, 3 enrollments for Masha)" },
             { email: "petr@example.com", role: "user (1 child)" },
             { email: "olga@example.com", role: "user (3 children)" },

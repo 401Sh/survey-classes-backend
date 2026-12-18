@@ -77,7 +77,6 @@ npm run db:seed -- --bulk  # дополнительно создаёт 24 зан
 | Email | Роль |
 |---|---|
 | admin@example.com | admin |
-| moderator@example.com | moderator |
 | anna@example.com, petr@example.com, olga@example.com | user (с детьми, записями, абонементами) |
 | unverified@example.com | user, почта не подтверждена (код подтверждения `123456`) |
 

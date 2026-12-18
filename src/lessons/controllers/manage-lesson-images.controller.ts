@@ -26,7 +26,7 @@ import { MEDIA_THROTTLE_LIMIT, MEDIA_THROTTLE_TTL } from "src/common/constants/t
     ttl: MEDIA_THROTTLE_TTL,
     limit: MEDIA_THROTTLE_LIMIT,
 }})
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("lessons/:lessonId/images")
 export class ManageLessonImagesController {
     constructor(private manageLessonImagesService: ManageLessonImagesService) {}

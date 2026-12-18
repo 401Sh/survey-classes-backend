@@ -5,7 +5,7 @@ import { Roles } from "src/common/decorators/role.decorator"
 import { UserRole } from "src/users/enums/user-role.enum"
 import { GetAttendanceListQueryDto, UpdateAttendanceBodyDto } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/attendances")
 export class ManageAttendancesController {
     constructor(private attendancesService: ManageAttendancesService) {}

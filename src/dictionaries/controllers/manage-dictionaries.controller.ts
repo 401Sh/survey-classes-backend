@@ -5,7 +5,7 @@ import { UserRole } from "src/users/enums/user-role.enum"
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { CreateCategoryBodyDto, UpdateCategoryBodyDto } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/dictionaries")
 export class ManageDictionariesController {
     constructor(private manageDictionariesService: ManageDictionariesService) {}

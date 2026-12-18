@@ -5,7 +5,7 @@ import { GetManageEnrollmentListQueryDto } from "../dto"
 import { Roles } from "src/common/decorators/role.decorator"
 import { UserRole } from "src/users/enums/user-role.enum"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/enrollments")
 export class ManageEnrollmentsController {
     constructor(private manageEnrollmentsService: ManageEnrollmentsService) {}

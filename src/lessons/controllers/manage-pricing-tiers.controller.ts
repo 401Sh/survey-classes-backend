@@ -5,7 +5,7 @@ import { ManagePricingTiersService } from "../services/manage-pricing-tiers.serv
 import { ApiBearerAuth, ApiBody, ApiOperation, ApiParam } from "@nestjs/swagger"
 import { UpdatePricingTierBodyDto } from "../dto"
 
-@Roles(UserRole.ADMIN, UserRole.MODERATOR)
+@Roles(UserRole.ADMIN)
 @Controller("manage/pricing-tiers")
 export class ManagePricingTiersController {
     constructor(private managePricingTiersService: ManagePricingTiersService) {}
