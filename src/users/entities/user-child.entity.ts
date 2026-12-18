@@ -22,7 +22,7 @@ export class UserChildEntity extends BaseEntity {
     @Column({ type: "varchar", length: 255 })
     secondName: string
 
-    @Column({ type: "datetime" })
+    @Column({ type: "date" })
     birthDate: Date
 
     @CreateDateColumn()

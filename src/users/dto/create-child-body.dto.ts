@@ -29,8 +29,9 @@ export class CreateChildBodyDto {
 
     @ApiProperty({
         description: "Дата рождения",
-        example: "2024-05-27T21:10:42Z",
+        example: "2024-05-27",
         type: Date,
+        format: "date",
     })
     @Type(() => Date)
     @IsDate()

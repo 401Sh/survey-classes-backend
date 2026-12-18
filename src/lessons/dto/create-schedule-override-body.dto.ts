@@ -7,7 +7,8 @@ export class CreateScheduleOverrideBodyDto {
     @ApiProperty({
         description: "Дата измененного занятия",
         example: "2026-03-15",
-        type: String,
+        type: Date,
+        format: "date",
     })
     @Type(() => Date)
     @IsDate()
