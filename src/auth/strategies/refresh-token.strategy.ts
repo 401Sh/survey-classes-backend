@@ -1,6 +1,6 @@
 import { Injectable, Logger } from "@nestjs/common"
 import { PassportStrategy } from "@nestjs/passport"
-import { ExtractJwt, Strategy } from "passport-jwt"
+import { Strategy } from "passport-jwt"
 import { JwtRefreshPayload } from "../types/jwt-payload.type"
 import { Request } from "express"
 
