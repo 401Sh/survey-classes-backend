@@ -1,6 +1,6 @@
-import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger"
+import { ApiProperty, } from "@nestjs/swagger"
 import { Type } from "class-transformer"
-import { IsDate, IsOptional, IsString, MaxLength } from "class-validator"
+import { IsDate, IsString, MaxLength } from "class-validator"
 import { LABEL_MAX_LENGTH } from "src/common/constants/dto-request-limits.constant"
 
 export class CreateChildBodyDto {
@@ -15,17 +15,16 @@ export class CreateChildBodyDto {
     })
     firstName: string
 
-    @ApiPropertyOptional({
+    @ApiProperty({
         description: "Фамилия ребенка",
         example: "Smith",
         type: String,
     })
     @IsString()
-    @IsOptional()
     @MaxLength(LABEL_MAX_LENGTH, {
         message: `SecondName must be at most ${LABEL_MAX_LENGTH} characters`
     })
-    secondName?: string
+    secondName: string
 
     @ApiProperty({
         description: "Дата рождения",
