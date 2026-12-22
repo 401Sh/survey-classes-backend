@@ -44,7 +44,7 @@ cd survey-courses-backend
 npm install
 ```
 
-3. Создать `.env` файл по образцу `.env.example`
+3. Создать `.env` файл по образцу `example.env`
 
 Для генерации JWT секретов выполните команду дважды (для `JWT_ACCESS_SECRET` и `JWT_REFRESH_SECRET`):
 
