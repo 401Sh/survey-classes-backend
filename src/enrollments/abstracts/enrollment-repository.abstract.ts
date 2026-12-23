@@ -29,7 +29,7 @@ export type CreateEnrollmentData = {
 
 export type CreatedEnrollmentData = Pick<
     EnrollmentEntity,
-    "id" | "enrolledAt" | "status" | "consentedAt" | "isConsented"
+    "id" | "enrolledAt" | "status"
 >
 
 export abstract class EnrollmentRepository {

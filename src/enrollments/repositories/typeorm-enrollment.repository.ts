@@ -32,8 +32,6 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
             id: enrollment.id,
             enrolledAt: enrollment.enrolledAt,
             status: enrollment.status,
-            consentedAt: enrollment.consentedAt,
-            isConsented: enrollment.isConsented,
         }
     }
 
@@ -85,7 +83,6 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
                 lesson: {
                     id: true,
                     name: true,
-                    description: true,
                 },
                 subscriptions: {
                     id: true,
@@ -93,8 +90,11 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
                     paymentStatus: true,
                     priceSnapshot: true,
                     paidAmount: true,
+                    paidAt: true,
                     sessionsTotal: true,
                     sessionsLeft: true,
+                    refundedAmount: true,
+                    refundedAt: true,
                 },
             },
         })
@@ -145,7 +145,9 @@ export class TypeOrmEnrollmentRepository implements EnrollmentRepository {
             "children.id", "children.firstName", "children.secondName",
             "lessons.id", "lessons.name",
             "subscriptions.id", "subscriptions.isActive", "subscriptions.paymentStatus",
+            "subscriptions.priceSnapshot", "subscriptions.paidAmount", "subscriptions.paidAt",
             "subscriptions.sessionsTotal", "subscriptions.sessionsLeft",
+            "subscriptions.refundedAmount", "subscriptions.refundedAt",
         ])
 
         queryBuilder.where("users.id = :userId", { userId })

@@ -78,14 +78,18 @@ export class EnrollmentsService implements IEnrollmentsService {
         const lessonId = enrollment.lesson.id
         const pricingTier = await this.pricingTiersService.findActiveAndLinked(pricingTierId, lessonId)
 
-        const subscription = await this.bareCreateSubscription(
-            enrollment.id,
+        const subscription = await this.subscriptionRepository.create(
+            enrollmentId,
             pricingTierId,
-            pricingTier.price,
-            pricingTier.sessionsCount,
+            {
+                priceSnapshot: pricingTier.price,
+                sessionsTotal: pricingTier.sessionsCount,
+                sessionsLeft: pricingTier.sessionsCount,
+            },
         )
 
         this.logger.log(`Created subscription with pricingTier ${pricingTierId} for enrollment ${enrollmentId}`)
+        this.logger.debug("Created new subscription: ", subscription)
         return subscription
     }
 
@@ -173,27 +177,5 @@ export class EnrollmentsService implements IEnrollmentsService {
         }
 
         return enrollment
-    }
-
-
-    private async bareCreateSubscription(
-        enrollmentId: number,
-        pricingTierId: number,
-        price: number,
-        sessionsCount: number,
-    ) {
-        const subscription = await this.subscriptionRepository.create(
-            enrollmentId,
-            pricingTierId,
-            {
-                priceSnapshot: price,
-                sessionsTotal: sessionsCount,
-                sessionsLeft: sessionsCount,
-            },
-        )
-
-        this.logger.log(`Created new subscription for enrollmentId: ${enrollmentId}`)
-        this.logger.debug("Created new subscription: ", subscription)
-        return subscription
     }
 }

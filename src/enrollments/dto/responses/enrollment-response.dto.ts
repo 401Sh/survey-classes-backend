@@ -22,18 +22,4 @@ export class EnrollmentResponseDto {
         enum: EnrollmentStatus,
     })
     status: EnrollmentStatus
-
-    @ApiProperty({
-        description: "Дата согласия на обработку данных",
-        example: "2026-01-02T21:10:42Z",
-        type: Date,
-    })
-    consentedAt: Date
-
-    @ApiProperty({
-        description: "Согласие на обработку данных",
-        example: true,
-        type: Boolean,
-    })
-    isConsented: boolean
 }

@@ -6,14 +6,6 @@ import { PaginationMetaDto } from "src/common/dto/pagination-meta.dto"
 import { EnrollmentChildResponseDto } from "./enrollment-child-response.dto"
 import { EnrollmentLessonResponseDto } from "./enrollment-lesson-response.dto"
 
-class EnrollmentListSubscriptionDto extends PickType(SubscriptionResponseDto, [
-    "id",
-    "isActive",
-    "paymentStatus",
-    "sessionsTotal",
-    "sessionsLeft",
-] as const) {}
-
 class EnrollmentListItemResponseDto extends PickType(EnrollmentResponseDto, [
     "id",
     "enrolledAt",
@@ -34,9 +26,9 @@ class EnrollmentListItemResponseDto extends PickType(EnrollmentResponseDto, [
 
     @ApiProperty({
         description: "Активные абонементы",
-        type: [EnrollmentListSubscriptionDto],
+        type: [SubscriptionResponseDto],
     })
-    subscriptions: EnrollmentListSubscriptionDto[]
+    subscriptions: SubscriptionResponseDto[]
 }
 
 export class EnrollmentListResponseDto implements PaginatedResult<EnrollmentListItemResponseDto> {
