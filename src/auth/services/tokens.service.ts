@@ -108,8 +108,10 @@ export class TokensService implements ITokensService {
     }
 
 
-    private createFutureDate(milliseconds: number): Date {
+    private createFutureDate(seconds: number): Date {
         const now = new Date()
+        const milliseconds = seconds * 1000
+
         const futureDate = new Date(now.getTime() + milliseconds)
     
         return futureDate

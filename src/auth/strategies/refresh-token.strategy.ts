@@ -3,6 +3,7 @@ import { PassportStrategy } from "@nestjs/passport"
 import { Strategy } from "passport-jwt"
 import { JwtRefreshPayload } from "../types/jwt-payload.type"
 import { Request } from "express"
+import { ConfigService } from "@nestjs/config"
 
 function extractRefreshToken(req: Request): string | null {
     if (req?.cookies?.refreshToken) {
@@ -18,13 +19,8 @@ function extractRefreshToken(req: Request): string | null {
 export class RefreshTokenStrategy extends PassportStrategy(Strategy, "jwt-refresh") {
     private static readonly logger = new Logger(RefreshTokenStrategy.name)
 
-    constructor() {
-        const jwtSecret = process.env.JWT_REFRESH_SECRET
-
-        if (!jwtSecret) {
-            RefreshTokenStrategy.logger.error("JWT_REFRESH_SECRET is not defined. Application cannot start.")
-            throw new Error("JWT_REFRESH_SECRET is not defined")
-        }
+    constructor(private readonly configService: ConfigService) {
+        const jwtSecret = configService.getOrThrow<string>("JWT_REFRESH_SECRET")
 
         super({
             jwtFromRequest: extractRefreshToken,

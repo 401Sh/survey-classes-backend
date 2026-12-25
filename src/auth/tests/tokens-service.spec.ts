@@ -93,7 +93,7 @@ describe("TokensService", () => {
             await service.createRefreshSession(user, "agent", "127.0.0.1", "fp")
 
             const savedSession = mockRefreshSessionRepository.save.mock.calls[0][0]
-            expect(savedSession.expiresAt).toEqual(new Date(Date.now() + REFRESH_TOKEN_TTL))
+            expect(savedSession.expiresAt).toEqual(new Date(Date.now() + REFRESH_TOKEN_TTL * 1000))
         })
     })
 
